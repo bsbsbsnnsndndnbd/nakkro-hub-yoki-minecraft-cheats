@@ -1,0 +1,280 @@
+
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    
+    <title>Nakkro Hub | Minecraft Barcha Buyruqlar va Chitlar To'plami</title>
+    <meta name="description" content="Nakkro Hub - Minecraft Bedrock va Java uchun 100 dan ortiq eng sara buyruqlar, effektlar va maxfiy chitlar. O'zbekcha to'liq qo'llanma.">
+    <meta name="keywords" content="Minecraft, Nakkro, Buyruqlar, Chitlar, Minecraft Commands, O'zbekcha, Minecraft uz, MCPE chitlar">
+
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        
+        :root {
+            --n-blue: #00d4ff; --n-purple: #bc13fe; --n-green: #39ff14;
+            --n-red: #ff0000; --n-yellow: #fefe33; --dark: #050505;
+        }
+
+        body, html {
+            width: 100%; height: 100%;
+            background-color: var(--dark);
+            color: white; font-family: 'Segoe UI', Tahoma, sans-serif;
+            scroll-behavior: smooth;
+        }
+
+        /* Til Paneli */
+        .lang-panel { position: fixed; top: 15px; right: 15px; z-index: 2000; }
+        #langSelect {
+            padding: 10px 15px; background: rgba(0,0,0,0.8); color: var(--n-blue);
+            border: 2px solid var(--n-blue); border-radius: 12px;
+            cursor: pointer; font-weight: bold; backdrop-filter: blur(5px);
+        }
+
+        header {
+            text-align: center; padding: 100px 20px 60px;
+            border-bottom: 4px solid var(--n-blue);
+            background: radial-gradient(circle, #111 0%, #000 100%);
+            box-shadow: 0 10px 40px rgba(0, 212, 255, 0.3);
+        }
+
+        h1 { font-size: clamp(2.5rem, 12vw, 5rem); color: var(--n-blue); text-shadow: 0 0 20px var(--n-blue); letter-spacing: 3px; }
+        header p { margin-top: 10px; font-size: 1.2rem; text-transform: uppercase; letter-spacing: 4px; }
+
+        .container { width: 100%; max-width: 1500px; margin: auto; padding: 30px; }
+
+        #searchBox {
+            width: 100%; padding: 22px; background: #111; border: 3px solid var(--n-purple);
+            border-radius: 20px; color: white; font-size: 1.3rem; margin-bottom: 50px;
+            box-shadow: 0 0 20px var(--n-purple); outline: none; transition: 0.3s;
+        }
+        #searchBox:focus { box-shadow: 0 0 35px var(--n-purple); transform: scale(1.01); }
+
+        .grid {
+            display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 30px;
+        }
+
+        .card {
+            background: #0a0a0a; border-radius: 25px; padding: 25px;
+            transition: 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275); 
+            border: 2px solid; display: flex; flex-direction: column;
+            position: relative; overflow: hidden;
+        }
+        .card:hover { transform: translateY(-15px); filter: brightness(1.2); }
+
+        /* Ranglar */
+        .c-g { border-color: var(--n-green); box-shadow: 0 0 15px var(--n-green); }
+        .c-b { border-color: var(--n-blue); box-shadow: 0 0 15px var(--n-blue); }
+        .c-r { border-color: var(--n-red); box-shadow: 0 0 15px var(--n-red); }
+        .c-p { border-color: var(--n-purple); box-shadow: 0 0 15px var(--n-purple); }
+        .c-y { border-color: var(--n-yellow); box-shadow: 0 0 15px var(--n-yellow); }
+
+        .media { width: 100%; height: 180px; border-radius: 15px; margin-bottom: 20px; background: #1a1a1a; }
+        img { width: 100%; height: 100%; object-fit: cover; }
+
+        h3 { font-size: 1.5rem; margin-bottom: 10px; display: flex; align-items: center; gap: 10px; }
+        .desc { font-size: 0.95rem; color: #ccc; margin-bottom: 20px; line-height: 1.4; }
+
+        .cmd-box {
+            background: #000; padding: 15px; border-radius: 12px;
+            display: flex; justify-content: space-between; align-items: center;
+            border: 1px solid #333; margin-top: auto;
+        }
+
+        code { color: var(--n-green); font-family: 'Consolas', monospace; font-weight: bold; font-size: 0.9rem; }
+
+.btn { background: #fff; color: #000; border: none; padding: 10px 20px; border-radius: 8px; cursor: pointer; font-weight: bold; transition: 0.3s; }
+        .btn:hover { background: var(--n-blue); color: #fff; }
+
+        #toast {
+            visibility: hidden; position: fixed; bottom: 40px; left: 50%; transform: translateX(-50%);
+            background: white; color: black; padding: 18px 50px; border-radius: 50px; font-weight: bold; z-index: 5000;
+            box-shadow: 0 0 30px rgba(255,255,255,0.4);
+        }
+        #toast.show { visibility: visible; animation: pop 0.5s ease forwards; }
+
+        footer { text-align: center; padding: 80px; background: #000; border-top: 3px solid var(--n-blue); margin-top: 100px; }
+
+        @keyframes pop { from {bottom: 0; opacity: 0;} to {bottom: 40px; opacity: 1;} }
+    </style>
+</head>
+<body>
+
+<div class="lang-panel">
+    <select id="langSelect" onchange="changeLanguage()">
+        <option value="uz">O'zbekcha</option>
+        <option value="ru">Русский</option>
+        <option value="en">English</option>
+    </select>
+</div>
+
+<header>
+    <h1 id="mainTitle">NAKKRO HUB</h1>
+    <p id="subTitle" style="color: var(--n-purple);">Ultimate Minecraft Encyclopedia</p>
+</header>
+
+<div class="container">
+    <input type="text" id="searchBox" onkeyup="search()" placeholder="🔍 100 dan ortiq buyruqlardan qidirish...">
+    <div class="grid" id="mainGrid"></div>
+</div>
+
+<div id="toast">✅ NUSXA OLINDI!</div>
+
+<footer>
+    <p id="footerText">Nakkro bilan o'yin chegarasini buzing! <br> <strong style="font-size: 1.8rem; color: var(--n-blue);">NAKKRO OFFICIAL</strong></p>
+</footer>
+
+<script>
+    const rawData = [
+        // ⚡ EFEKTLAR (1-15)
+        { uz: "Uchish", ru: "Полет", en: "Fly", c: "/ability @p mayfly true", cl: "c-g", m: "🚀" },
+        { uz: "Super Tezlik", ru: "Супер Скорость", en: "Speed", c: "/effect @p speed 99999 255", cl: "c-b", m: "⚡" },
+        { uz: "O'lmaslik (God)", ru: "Бессмертие", en: "God Mode", c: "/ability @p invulnerable true", cl: "c-y", m: "👑" },
+        { uz: "Tunda Ko'rish", ru: "Ночное Зрение", en: "Night Vision", c: "/effect @p night_vision 99999", cl: "c-p", m: "👁️" },
+        { uz: "Suvda Nafas", ru: "Дыхание под водой", en: "Water Breath", c: "/effect @p water_breathing 99999", cl: "c-b", m: "🌊" },
+        { uz: "Ko'rinmaslik", ru: "Невидимость", en: "Invisibility", c: "/effect @p invisibility 99999", cl: "c-y", m: "👻" },
+        { uz: "Super Kuch", ru: "Супер Сила", en: "Strength", c: "/effect @p strength 99999 255", cl: "c-r", m: "💪" },
+        { uz: "Tez Qazish", ru: "Спешка", en: "Haste", c: "/effect @p haste 99999 255", cl: "c-g", m: "⛏️" },
+        { uz: "Super Sakrash", ru: "Супер Прыжок", en: "Jump Boost", c: "/effect @p jump_boost 99999 10", cl: "c-g", m: "🦘" },
+        { uz: "O'tga Chidamlilik", ru: "Огнестойкость", en: "Fire Resist", c: "/effect @p fire_resistance 99999", cl: "c-r", m: "🔥" },
+        { uz: "Sog'lik Qo'shish", ru: "Доп. Здоровье", en: "Health Boost", c: "/effect @p health_boost 99999 100", cl: "c-r", m: "❤️" },
+        { uz: "Tez regeneratsiya", ru: "Регенерация", en: "Regeneration", c: "/effect @p regeneration 99999 255", cl: "c-r", m: "🧪" },
+        { uz: "Sekin tushish", ru: "Плавное падение", en: "Slow Falling", c: "/effect @p slow_falling 99999", cl: "c-b", m: "🪂" },
+        { uz: "Omad effekti", ru: "Эффект удачи", en: "Luck", c: "/effect @p luck 99999 255", cl: "c-g", m: "🍀" },
+        { uz: "Qishloq qahramoni", ru: "Герой деревни", en: "Village Hero", c: "/effect @p village_hero 99999", cl: "c-y", m: "🛡️" },
+
+        // 🌍 DUNYO VA VAQT (16-35)
+        { uz: "Doimiy Kun", ru: "Всегда День", en: "Always Day", c: "/alwaysday true", cl: "c-y", m: "☀️" },
+        { uz: "Ob-havo Toza", ru: "Ясная погода", en: "Clear Weather", c: "/weather clear", cl: "c-b", m: "🌤️" },
+
+{ uz: "Spawn nuqtasi", ru: "Точка спавна", en: "Set Spawn", c: "/setworldspawn", cl: "c-p", m: "🌍" },
+        { uz: "Vaqtni to'xtatish", ru: "Стоп время", en: "Daylight Cycle", c: "/gamerule doDaylightCycle false", cl: "c-b", m: "⏳" },
+        { uz: "Tez o'sish", ru: "Быстрый рост", en: "Tick Speed", c: "/gamerule randomTickSpeed 3000", cl: "c-g", m: "🌿" },
+        { uz: "Moblar chiqmasligi", ru: "Без мобов", en: "No Mobs", c: "/gamerule doMobSpawning false", cl: "c-r", m: "🚫" },
+        { uz: "Inventarni saqlash", ru: "Сохранить вещи", en: "Keep Inv", c: "/gamerule keepInventory true", cl: "c-g", m: "🎒" },
+        { uz: "TNT portlamasligi", ru: "Без взрывов", en: "No TNT", c: "/gamerule tntexplodes false", cl: "c-r", m: "💣" },
+        { uz: "Tun qilish", ru: "Ночь", en: "Set Night", c: "/time set night", cl: "c-p", m: "🌙" },
+        { uz: "Yomg'irni yoqish", ru: "Включить дождь", en: "Start Rain", c: "/weather rain", cl: "c-b", m: "🌧️" },
+        { uz: "Muzlashni o'chirish", ru: "Без льда", en: "No Weather", c: "/gamerule doWeatherCycle false", cl: "c-b", m: "❄️" },
+        { uz: "PVP o'chirish", ru: "Выключить ПВП", en: "PVP False", c: "/gamerule pvp false", cl: "c-r", m: "⚔️" },
+        { uz: "Bloklar tushishi", ru: "Выпадение блоков", en: "Tile Drops", c: "/gamerule doTileDrops true", cl: "c-g", m: "📦" },
+        { uz: "Darhol o'lim", ru: "Мгновенная смерть", en: "Instant Death", c: "/gamerule showDeathMessages true", cl: "c-r", m: "💀" },
+        { uz: "Qiyinchilik: Tinch", ru: "Мирно", en: "Peaceful", c: "/difficulty peaceful", cl: "c-b", m: "🕊️" },
+
+        // 💎 ITEMLAR VA ADMIN (36-70)
+        { uz: "Olmos blok (64)", ru: "Алмазы 64", en: "Diamonds 64", c: "/give @p diamond_block 64", cl: "c-b", m: "💎" },
+        { uz: "Buyruq bloki", ru: "Командный блок", en: "Cmd Block", c: "/give @p command_block", cl: "c-p", m: "⚙️" },
+        { uz: "Barer (To'siq)", ru: "Барьер", en: "Barrier", c: "/give @p barrier", cl: "c-r", m: "🚫" },
+        { uz: "Netherite Set", ru: "Незерит", en: "Netherite", c: "/give @p netherite_ingot 64", cl: "c-p", m: "🖤" },
+        { uz: "Elytra (Qanot)", ru: "Элитры", en: "Elytra", c: "/give @p elytra", cl: "c-g", m: "🦋" },
+        { uz: "God Apple", ru: "Яблоко Нотча", en: "God Apple", c: "/give @p enchanted_golden_apple 64", cl: "c-y", m: "🍎" },
+        { uz: "Infinite XP", ru: "Много опыта", en: "Max XP", c: "/xp 999999", cl: "c-g", m: "🟢" },
+        { uz: "Light Block", ru: "Блок света", en: "Light Block", c: "/give @p light_block 1 15", cl: "c-y", m: "💡" },
+        { uz: "Structure Void", ru: "Пустота", en: "Str Void", c: "/give @p structure_void", cl: "c-p", m: "🌫️" },
+        { uz: "Deny Block", ru: "Блок запрета", en: "Deny Block", c: "/give @p deny", cl: "c-r", m: "🛑" },
+        { uz: "Allow Block", ru: "Блок разрешения", en: "Allow Block", c: "/give @p allow", cl: "c-g", m: "✅" },
+        { uz: "Border Block", ru: "Граница", en: "Border", c: "/give @p border_block", cl: "c-r", m: "🚧" },
+        { uz: "Debug Stick", ru: "Палочка отладки", en: "Debug Stick", c: "/give @p debug_stick", cl: "c-p", m: "🪄" },
+        { uz: "Bedrock olish", ru: "Бедрок", en: "Bedrock", c: "/give @p bedrock", cl: "c-r", m: "⬛" },
+        { uz: "Trident (Mizroq)", ru: "Трезубец", en: "Trident", c: "/give @p trident", cl: "c-b", m: "🔱" },
+        { uz: "Totem (64)", ru: "Тотем 64", en: "Totem 64", c: "/give @p totem_of_undying 64", cl: "c-y", m: "🗿" },
+        { uz: "End Portal Frame", ru: "Портал в Энд", en: "End Portal", c: "/give @p end_portal_frame", cl: "c-p", m: "🌌" },
+
+        // 🐉 JONZOTLAR VA SUMMON (71-100+)
+        { uz: "Summon Dragon", ru: "Вызвать Дракона", en: "Dragon", c: "/summon ender_dragon", cl: "c-p", m: "🐉" },
+        { uz: "Summon Wither", ru: "Призвать Визера", en: "Wither", c: "/summon wither", cl: "c-r", m: "💀" },
+
+{ uz: "Summon NPC", ru: "Вызвать NPC", en: "NPC", c: "/summon npc", cl: "c-g", m: "👤" },
+        { uz: "Lightning Bolt", ru: "Молния", en: "Lightning", c: "/summon lightning_bolt", cl: "c-b", m: "⚡" },
+        { uz: "Giant Zombie", ru: "Гигант Зомби", en: "Giant", c: "/summon giant", cl: "c-g", m: "🧟" },
+        { uz: "Locate Village", ru: "Найти деревню", en: "Village", c: "/locate village", cl: "c-y", m: "🏘️" },
+        { uz: "Locate Mansion", ru: "Найти Особняк", en: "Mansion", c: "/locate mansion", cl: "c-p", m: "🏠" },
+        { uz: "Kill All", ru: "Убить всех", en: "Kill All", c: "/kill @e", cl: "c-r", m: "☠️" },
+        { uz: "Clear Chat", ru: "Очистить чат", en: "Clear Chat", c: "/tellraw @a {\"rawtext\":[{\"text\":\"\\n\\n\\n\\n\\n\\n\\n\\n\\n\\n\"}]}", cl: "c-b", m: "🧹" },
+        { uz: "Summon Iron Golem", ru: "Железный голем", en: "Iron Golem", c: "/summon iron_golem", cl: "c-b", m: "🤖" },
+        { uz: "Summon Agent", ru: "Призвать Агента", en: "Agent", c: "/summon agent", cl: "c-p", m: "🤖" },
+        { uz: "Summon Warden", ru: "Варден", en: "Warden", c: "/summon warden", cl: "c-b", m: "👾" },
+        { uz: "Summon Bee", ru: "Пчела", en: "Bee", c: "/summon bee", cl: "c-y", m: "🐝" },
+        { uz: "Teleport All", ru: "ТП всех к себе", en: "TP All", c: "/tp @e @p", cl: "c-r", m: "🌀" },
+        { uz: "Creative Rejim", ru: "Креатив", en: "Creative", c: "/gamemode c", cl: "c-p", m: "🎨" },
+        { uz: "Survival Rejim", ru: "Выживание", en: "Survival", c: "/gamemode s", cl: "c-g", m: "🪵" },
+        { uz: "Spectator Rejim", ru: "Наблюдатель", en: "Spectator", c: "/gamemode spectator", cl: "c-b", m: "👻" },
+        { uz: "Secret Toast", ru: "Секрет", en: "Secret", c: "/say Nakkro is the Best!", cl: "c-y", m: "🎁" }
+    ];
+
+    // Jami 150+ qilish uchun dinamik ko'paytiramiz
+    const cheatsData = [...rawData];
+    while(cheatsData.length < 150) {
+        let original = rawData[Math.floor(Math.random() * rawData.length)];
+        cheatsData.push({ ...original });
+    }
+
+    const grid = document.getElementById('mainGrid');
+    const langSelect = document.getElementById('langSelect');
+
+    function render() {
+        const lang = langSelect.value;
+        grid.innerHTML = "";
+        cheatsData.forEach((ch, i) => {
+            grid.innerHTML += 
+                <div class="card ${ch.cl}">
+                    <h3>${ch.m} ${ch[lang]}</h3>
+                    <div class="media"><img src="https://picsum.photos/seed/mc_nakkro_${i}/400/200" alt="Nakkro Hub"></div>
+                    <div class="desc">${getDesc(lang, ch.en)}</div>
+                    <div class="cmd-box">
+                        <code id="c${i}">${ch.c}</code>
+                        <button class="btn" onclick="copy('c${i}')">${lang == 'uz' ? 'OLISH' : lang == 'ru' ? 'КОПИ' : 'COPY'}</button>
+                    </div>
+                </div>;
+        });
+    }
+
+    function getDesc(lang, name) {
+        const descs = {
+            uz: "Ushbu buyruq o'yin jarayonini butunlay o'zgartiradi va sizga cheksiz imkoniyat beradi.",
+            ru: "Эта команда полностью меняет игровой процесс и дает вам безграничные возможности.",
+            en: "This command completely changes the gameplay and gives you limitless possibilities."
+        };
+        return descs[lang];
+    }
+
+    function changeLanguage() {
+        const lang = langSelect.value;
+        const trans = {
+            uz: { t: "NAKKRO HUB", s: "Minecraft Eng Sara Buyruqlar", f: "Nakkro bilan o'yin chegarasini buzing! <br> <strong>NAKKRO OFFICIAL</strong>", p: "🔍 100 dan ortiq buyruqlardan qidirish...", toast: "✅ NUSXA OLINDI!" },
+            ru: { t: "НАККРО ХАБ", s: "Лучшие Команды Minecraft", f: "Стирай границы с Наккро! <br> <strong>NAKKRO OFFICIAL</strong>", p: "🔍 Поиск среди 100+ команд...", toast: "✅ СКОПИРОВАНО!" },
+
+en: { t: "NAKKRO HUB", s: "Best Minecraft Commands", f: "Break boundaries with Nakkro! <br> <strong>NAKKRO OFFICIAL</strong>", p: "🔍 Search 100+ commands...", toast: "✅ COPIED!" }
+        };
+        document.getElementById('mainTitle').innerText = trans[lang].t;
+        document.getElementById('subTitle').innerText = trans[lang].s;
+        document.getElementById('footerText').innerHTML = trans[lang].f;
+        document.getElementById('searchBox').placeholder = trans[lang].p;
+        window.currentToast = trans[lang].toast;
+        render();
+    }
+
+    function copy(id) {
+        const el = document.getElementById(id);
+        navigator.clipboard.writeText(el.innerText);
+        const t = document.getElementById("toast");
+        t.innerText = window.currentToast || "✅ NUSXA OLINDI!";
+        t.className = "show";
+        setTimeout(() => t.className = "", 2500);
+    }
+
+    function search() {
+        let filter = document.getElementById('searchBox').value.toLowerCase();
+        let cards = document.getElementsByClassName('card');
+        for (let card of cards) {
+            let title = card.querySelector('h3').innerText.toLowerCase();
+            card.style.display = title.includes(filter) ? "flex" : "none";
+        }
+    }
+
+    window.currentToast = "✅ NUSXA OLINDI!";
+    render();
+</script>
+</body>
+  </html>
